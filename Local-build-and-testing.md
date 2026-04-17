@@ -13,5 +13,11 @@ Azure Blob Storage and S3 have emulators of their blob storage which can be used
 
 If you don't configure credentials for a particular SDK in the `.env` file, the tests for that SDK will be skipped. Google cloud does not have a working emulator, so if you copy the `.env.example` file to `.env` 1:1, it will launch S3 and Azure Blob Storage tests on emulators, and skip Google Cloud tests.
 
+## Google Cloud setup
+If you want to run even the Google Cloud tests, you need to create a Google Cloud account and run the tests on their public cloud infrastructure. They do have a 90-day limited free tier.
 
-
+1. Setup Google Cloud account on https://console.cloud.google.com/
+1. Create a project. Put the id of the project into the `.env` file as shown in the example
+1. Create a service account (Service accounts tab under IAM & Admin)
+1. Create a custom role (Roles tab accounts tab under IAM & Admin)
+1. Give the role the following permissions:
