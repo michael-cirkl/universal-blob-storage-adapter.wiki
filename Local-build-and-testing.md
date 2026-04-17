@@ -20,4 +20,86 @@ If you want to run even the Google Cloud tests, you need to create a Google Clou
 1. Create a project. Put the id of the project into the `.env` file as shown in the example
 1. Create a service account (Service accounts tab under IAM & Admin)
 1. Create a custom role (Roles tab accounts tab under IAM & Admin)
-1. Give the role the following permissions:
+1. Give the role the needed permissions (last section of this wiki page)
+1. Assign the role to the service account (Service accounts -> Permissions -> Manage Access -> Assign roles -> Add another role)
+1. Download gcloud CLI from https://cloud.google.com/cli
+1. Login to the CLI using `gcloud auth login`
+1. Set your project id using `gcloud config set project YOUR_PROJECT_ID`
+1. Open the detail of the service account you created in Google Cloud Console. Copy the email. Then generate a key locally, and use the email as the parameter here, instead of the example:
+`gcloud iam service-accounts keys create key.json --iam-account=my-service-account@YOUR_PROJECT_ID.iam.gserviceaccount.com`
+1. Run the tests with this environment variable pointing to that key file: `GOOGLE_APPLICATION_CREDENTIALS=absolutePathToTheKey`
+
+If it is skipping GCP tests with error: `Skipping GCP tests: no GCP backend configured.`, you haven't put the project id in the `.env` file, as is shown in the example. 
+
+If it is skipping GCP tests with error: `Skipping GCP tests: Application Default Credentials are not configured.`, you haven't set the `GOOGLE_APPLICATION_CREDENTIALS` environment variable.
+
+While it is possible to login just with your Google Account and not via Service Account, it does not allow presigning URLs, so some tests will fail on permissions. Therefore it is reccomended to use a service account as shown above.
+
+## Needed permissions
+monitoring.timeSeries.create
+
+storage.buckets.create
+
+storage.buckets.createTagBinding
+
+storage.buckets.delete
+
+storage.buckets.deleteTagBinding
+
+storage.buckets.enableObjectRetention
+
+storage.buckets.exemptFromIpFilter
+
+storage.buckets.get
+
+storage.buckets.getIamPolicy
+
+storage.buckets.getIpFilter
+
+storage.buckets.getObjectInsights
+
+storage.buckets.list
+
+storage.buckets.listEffectiveTags
+
+storage.buckets.listTagBindings
+
+storage.buckets.relocate
+
+storage.buckets.restore
+
+storage.buckets.setIamPolicy
+
+storage.buckets.setIpFilter
+
+storage.buckets.update
+
+storage.buckets.viewIntelligenceDetails
+
+storage.objects.create
+
+storage.objects.createContext
+
+storage.objects.delete
+
+storage.objects.deleteContext
+
+storage.objects.get
+
+storage.objects.getIamPolicy
+
+storage.objects.list
+
+storage.objects.move
+
+storage.objects.overrideUnlockedRetention
+
+storage.objects.restore
+
+storage.objects.setIamPolicy
+
+storage.objects.setRetention
+
+storage.objects.update
+
+storage.objects.updateContext
