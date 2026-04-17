@@ -5,3 +5,5 @@ UBSA keeps client configuration native, but storage operations and exception han
 It is a wrapper around `S3Client`, `BlobStorageClient`, `Storage` etc. You call it via its unified interface, it then calls these SDK clients. Ubsa is a Java (JVM ecosystem) library and all that is needed to install it is to download it from Maven Central.
 
 UBSA is a tool that can help when migrating Object Storage providers, or even just Object Storage SDKs with the same provider (GCP). You can incrementally rewrite your storage operations to use the UBSA client. When you are done, you switch the configuration provided to UBSA, and it will start using a new SDK under the hood.
+
+Link to Maven Central: https://central.sonatype.com/artifact/io.github.michael-cirkl/ubsa/overview
