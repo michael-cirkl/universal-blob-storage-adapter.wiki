@@ -1,4 +1,4 @@
-The library provides a synchronous and asynchronous unified client for accessing blob storage. However, it does not support all possible storage methods. The library allows you to unwrap a native configured client (`S3Client`, `BlobStorageClient`, `Storage` etc.) from the library's unified client, and use it to call a method that is only available on for example S3 SDK. 
+The library provides a synchronous and asynchronous unified client for accessing blob storage. However, it does not support all possible storage methods. The library allows you to unwrap a native configured client (`S3Client`, `BlobServiceClient`, `Storage` etc.) from the library's unified client, and use it to call a method that is only available on for example S3 SDK. 
 
 ```java
 BlobStorageSyncClient client = ...
