@@ -33,4 +33,4 @@ And that's it. You are welcome to build any abstractions on top of it, the libra
 
 If you want async Google Cloud Storage Client, create `Storage` with `.grpc()` and pass it into `createAsyncClient()`.
 
-A recommended way to use Ubsa for migrations is making a wrapper class with references to both the native client and the library client, and incrementally rewriting your applicaiton to use the library's client. This allows more careful testing and can avoid unforeseen issues.
+A recommended way to use Ubsa for migrations is making a wrapper class with references to both the native client and the library client, and incrementally rewriting your application to use the library's client. This allows more careful testing and can avoid unforeseen issues.
