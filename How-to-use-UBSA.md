@@ -31,4 +31,6 @@ client.getBlob(...);
 
 And that's it. You are welcome to build any abstractions on top of it, the library accepts any configured client, so if you are using Dependency Injection, S3 Quarkus extension or anything similar, that is supported too.
 
-Final thing to note, if you want async Google Cloud Storage Client, create `Storage` with `.grpc()` and pass it into `createAsyncClient()`.
+If you want async Google Cloud Storage Client, create `Storage` with `.grpc()` and pass it into `createAsyncClient()`.
+
+A recommended way to use Ubsa for migrations is making a wrapper class with references to both the native client and the library client, and incrementally rewriting your applicaiton to use the library's client. This allows more careful testing and can avoid unforeseen issues.
