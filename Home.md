@@ -7,3 +7,5 @@ It is a wrapper around `S3Client`, `BlobServiceClient`, `Storage` etc. You call 
 UBSA is a tool that can help when migrating Object Storage providers, or even just Object Storage SDKs with the same provider (GCP). You can incrementally rewrite your storage operations to use the UBSA client. When you are done, you switch the configuration provided to UBSA, and it will start using a new SDK under the hood.
 
 Link to Maven Central: https://central.sonatype.com/artifact/io.github.michael-cirkl/ubsa/overview
+
+Setup tutorial: [How to use UBSA](../How-to-use-UBSA)
